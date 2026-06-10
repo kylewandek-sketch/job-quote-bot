@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { Session } from "../types";
+import { trimHistory } from "./session";
 
 const client = new Anthropic();
 
@@ -57,6 +58,8 @@ export async function getQuoteResponse(
     role: "assistant",
     content: assistantMessage,
   });
+
+  trimHistory(session);
 
   return assistantMessage;
 }
