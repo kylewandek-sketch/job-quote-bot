@@ -20,3 +20,10 @@ export interface Session {
   currentQuote: Quote | null;
   lastActivity: number;
 }
+
+export interface QuoteRecord {
+  time: string;
+  from: string;
+  message: string;
+  quote: string;
+}

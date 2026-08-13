@@ -2,6 +2,8 @@ import { Router, Request, Response, RequestHandler } from "express";
 import twilio from "twilio";
 import { getOrCreateSession } from "../services/session";
 import { getQuoteResponse } from "../services/claude";
+import { saveQuote } from "../services/store";
+import { appendQuote } from "../services/sheets";
 
 const router = Router();
 
@@ -44,6 +46,15 @@ router.post("/sms", validateTwilioRequest, async (req: Request, res: Response) =
   try {
     const session = getOrCreateSession(from);
     const reply = await getQuoteResponse(session, body);
+
+    const record = {
+      time: new Date().toISOString(),
+      from,
+      message: body,
+      quote: reply,
+    };
+    await saveQuote(record); // local source of truth
+    await appendQuote(record); // best-effort mirror to Google Sheet
 
     const twiml = new twilio.twiml.MessagingResponse();
     twiml.message(reply);
