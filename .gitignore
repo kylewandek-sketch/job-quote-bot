@@ -1,6 +1,6 @@
-node_modules/
-dist/
 .env
 .env.bak
 google-credentials.json
 quotes.jsonl
+node_modules/
+dist/
